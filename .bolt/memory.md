@@ -2,10 +2,10 @@
 
 ## Product intent & audience
 
-- Single-page static marketing site «Геометрия света» — Russian-language glazing/services business site (previously Bulgarian, fully translated to Russian per user request).
+- Single-page static marketing site «Геометрия света» — Russian-language glazing/services business site.
 - Tagline: «Дом, в котором светло». Positioning: превращаем проёмы в часть интерьера — проектируем, изготавливаем, монтируем.
-- Sections: hero rotatable photo gallery, «Что остекляем» services with ПВХ/алюминий toggle over images, interactive price calculator with drawing/sketch, inquiry form, «О компании», blue contact footer.
-- Services/objects: Окна, Перегородки, Балконы и лоджии, Террасы, Витражи, Входные группы (примеры фото: Гармошка и портал, без подписей), противопожарные стеклянные двери.
+- Sections: hero photo gallery (8 slides), «Что остекляем» services with ПВХ/алюминий toggle over images, interactive price calculator, inquiry form, «О компании», blue contact footer.
+- Exactly 5 service objects: Окна, Перегородки, Балконы и лоджии, Террасы, Входные группы (примеры «Гармошка» и «Портал»). «Витражи» и «Противопожарные двери» удалены по запросу из карточек, меню и калькулятора.
 - Audience: Russian-speaking homeowners/clients seeking glazing installation.
 
 ## Brand personality & voice
@@ -14,20 +14,23 @@
 
 ## Visual design & UX direction
 
-- Photo-driven page; hero gallery shows перегородки, витражи, входные группы, противопожарные стеклянные двери.
-- Each service card has multiple photos; interactive ПВХ/алюминий switcher overlays images (Перегородки: только алюминий — ПВХ option removed).
-- Footer плашка — синяя, цвет синхронизирован с логотипом; логотип (загруженный пользователем) в шапке и внизу.
-- New service types wired into calculator without breaking existing types.
+- Photo-driven page; все изображения — локальные файлы проекта (внешние image-сервисы нестабильны в preview и не используются).
+- Hero gallery: 8 слайдов; подпись первого слайда синхронизирована с входными группами.
+- Service cards: несколько фото каждая; переключатель ПВХ/алюминий накладывает изображения (Перегородки: только алюминий, вариант ПВХ отсутствует).
+- Footer плашка — синяя, цвет синхронизирован с логотипом; логотип в шапке и внизу.
+- Калькулятор содержит ровно 5 типов, соответствующих карточкам.
 
 ## Decisions, constraints & rationale
 
-- Originally lone HTML file; minimal Vite setup added so site builds/preview works. Build verified error-free after each change round.
+- Minimal Vite setup over lone HTML file; build verified error-free after each change round.
 - Keep as simple static/Vite single-page site unless scope changes.
-- Page title/meta updated to match new content and directions.
+- All images must be local project assets — external hosting caused broken photos.
+- When removing service types, purge them from cards, menu, and calculator together (ранее один блок карточек остался из-за частичного удаления).
+- Page title/meta соответствуют контенту.
 
 ## Open questions & assumptions
 
 - Form submission likely front-end only; no known backend — confirm endpoint/behavior.
-- Calculator pricing logic for new types not documented; verify against business requirements.
+- Calculator pricing logic for types not fully documented; verify against business requirements.
 - Deploy target not specified.
-- Email dinas174@mail.ru and hours Пн–Вс 09:00–21:00 displayed in footer; no backend assumed.
+- Email dinas174@mail.ru and hours Пн–Вс 09:00–21:00 displayed in footer.
