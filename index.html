@@ -105,9 +105,14 @@
   .card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
   .duo[data-mat="pvc"] .m-pvc,.duo[data-mat="alu"] .m-alu{opacity:1}
   .card:hover img{transform:scale(1.04)}
-  .card .single-photo img{opacity:1}
-  .card-gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
-  .card-gallery img{position:static;width:100%;height:120px;object-fit:cover;opacity:1;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+  .photo-carousel .carousel-photo{opacity:0}
+  .photo-carousel .carousel-photo.active{opacity:1}
+  .photo-arrow{position:absolute;top:50%;z-index:2;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--bg) 88%,transparent);transform:translateY(-50%);transition:background .2s,transform .2s}
+  .photo-arrow:hover{background:var(--bg)}
+  .photo-arrow:active{transform:translateY(-50%) scale(.94)}
+  .photo-arrow.prev{left:12px}
+  .photo-arrow.next{right:12px}
+  .photo-arrow svg{width:18px;height:18px}
   .card .tag{position:absolute;left:12px;top:12px;background:var(--bg);font-size:12px;padding:6px 10px;font-weight:500;z-index:1}
   .card .tag.hot{background:var(--accent);color:var(--bg)}
   .mini-seg{position:absolute;left:12px;right:12px;bottom:12px;display:grid;grid-template-columns:1fr 1fr;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(6px);padding:3px;z-index:1}
@@ -369,18 +374,24 @@
               <button type="button" data-show="alu" aria-pressed="false">Алюминий</button>
             </div>
           </figure>
-          <div class="card-gallery" aria-label="Примеры окон"><img src="./img/window-pvc.jpg" alt="Большое окно в профиле ПВХ" loading="lazy" /><img src="./img/window-alu.jpg" alt="Окно в алюминиевом профиле" loading="lazy" /></div>
           <div class="card-head"><h3>Окна</h3><span>от 60 × 60 см</span></div>
           <p>Мы проектируем пластиковые окна под конкретный объект: подбираем камерность профиля под сторону света, стеклопакет — под шум за окном, цвет ламинации - под интерьер.</p>
           <ul><li>Поворотно-откидные</li><li>Тёплые</li><li>Узкие рамы</li></ul>
           <a href="#calc" class="link" data-type="window">Посчитать окно →</a>
         </article>
         <article class="card">
-          <figure class="duo" data-mat="alu">
-            <img class="m-alu" src="./img/partition-alu.jpg" alt="Стеклянная перегородка в чёрном алюминиевом профиле в стиле лофт" loading="lazy" />
+          <figure class="photo-carousel" data-index="0">
+            <img class="carousel-photo active" src="./img/partition-alu.jpg" alt="Стеклянная перегородка в чёрном алюминиевом профиле в стиле лофт" loading="lazy" />
+            <img class="carousel-photo" src="./img/request.jpg" alt="Стеклянная перегородка в светлом интерьере" loading="lazy" />
+            <img class="carousel-photo" src="./img/slide-3.jpg" alt="Панорамная стеклянная перегородка в садовом павильоне" loading="lazy" />
+            <button class="photo-arrow prev" type="button" aria-label="Предыдущее фото перегородки">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M16 10H4M9 5l-5 5 5 5"/></svg>
+            </button>
+            <button class="photo-arrow next" type="button" aria-label="Следующее фото перегородки">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
+            </button>
             <span class="tag hot">02 · Главное направление</span>
           </figure>
-          <div class="card-gallery" aria-label="Примеры перегородок"><img src="./img/partition-alu.jpg" alt="Стеклянная перегородка в алюминиевом профиле" loading="lazy" /><img src="./img/request.jpg" alt="Стеклянная перегородка в интерьере" loading="lazy" /></div>
           <div class="card-head"><h3>Перегородки</h3><span>только алюминий</span></div>
           <p>Отделяем кабинет, спальню или гардероб стеклом, не теряя света: комната делится на зоны, а дневной свет проходит насквозь.</p>
           <ul><li>Раздвижные</li><li>Распашные</li><li>Лофт</li></ul>
@@ -396,7 +407,6 @@
               <button type="button" data-show="alu" aria-pressed="false">Алюминий</button>
             </div>
           </figure>
-          <div class="card-gallery" aria-label="Примеры балконов"><img src="./img/balcony-pvc.jpg" alt="Тёплое остекление лоджии" loading="lazy" /><img src="./img/balcony-alu.jpg" alt="Раздвижное алюминиевое остекление балкона" loading="lazy" /></div>
           <div class="card-head"><h3>Балконы и лоджии</h3><span>тёплые и холодные</span></div>
           <p>Лёгкий алюминий закроет от ветра и снега. Если лоджия станет комнатой, ставим тёплый ПВХ.</p>
           <ul><li>Холодное</li><li>Тёплое</li><li>С выносом</li></ul>
@@ -412,15 +422,21 @@
               <button type="button" data-show="alu" aria-pressed="true">Алюминий</button>
             </div>
           </figure>
-          <div class="card-gallery" aria-label="Примеры террас"><img src="./img/terrace-pvc.jpg" alt="Терраса с окнами ПВХ" loading="lazy" /><img src="./img/terrace-alu.jpg" alt="Терраса с раздвижными алюминиевыми панелями" loading="lazy" /></div>
           <div class="card-head"><h3>Террасы и веранды</h3><span>для загородного дома</span></div>
           <p>Широкие створки уходят в сторону, и терраса становится частью сада. Летом открыто, осенью тепло и сухо.</p>
           <ul><li>Раздвижные</li><li>Портальные</li><li>Безрамные</li></ul>
           <a href="#calc" class="link" data-type="terrace">Посчитать террасу →</a>
         </article>
         <article class="card">
-          <figure class="single-photo"><img src="./img/slide-1.jpg" alt="Стеклянная входная группа с портальным открыванием" loading="lazy" /><span class="tag">05</span></figure>
-          <div class="card-gallery" aria-label="Примеры входных групп"><img src="./img/slide-2.jpg" alt="Стеклянная входная группа с открыванием гармошка" loading="lazy" /><img src="./img/slide-3.jpg" alt="Панорамная входная группа" loading="lazy" /></div>
+          <figure class="duo" data-mat="pvc">
+            <img class="m-pvc" src="./img/terrace-pvc.jpg" alt="Входная группа в светлом профиле ПВХ" loading="lazy" />
+            <img class="m-alu" src="./img/slide-1.jpg" alt="Входная группа в алюминиевом профиле с портальным открыванием" loading="lazy" />
+            <span class="tag">05</span>
+            <div class="mini-seg" role="group" aria-label="Профиль на фото: входные группы">
+              <button type="button" data-show="pvc" aria-pressed="true">ПВХ</button>
+              <button type="button" data-show="alu" aria-pressed="false">Алюминий</button>
+            </div>
+          </figure>
           <div class="card-head"><h3>Входные группы</h3><span>для бизнеса и дома</span></div>
           <p>Проектируем входные группы с понятной логикой движения: стекло, алюминиевый профиль и открывание гармошка или портал.</p>
           <ul><li>Гармошка</li><li>Портал</li><li>Маятниковые двери</li></ul>
@@ -744,6 +760,18 @@
     if (cardMat) setMat(cardMat);
     typeSel.value = a.dataset.type; applyType(a.dataset.type); setDD(false);
   }));
+
+  /* Partition photo carousel */
+  document.querySelectorAll('.photo-carousel').forEach(carousel => {
+    const photos = [...carousel.querySelectorAll('.carousel-photo')];
+    const setPhoto = index => {
+      const nextIndex = (index + photos.length) % photos.length;
+      carousel.dataset.index = String(nextIndex);
+      photos.forEach((photo, photoIndex) => photo.classList.toggle('active', photoIndex === nextIndex));
+    };
+    carousel.querySelector('.prev').addEventListener('click', () => setPhoto(Number(carousel.dataset.index) - 1));
+    carousel.querySelector('.next').addEventListener('click', () => setPhoto(Number(carousel.dataset.index) + 1));
+  });
 
   /* Card photo toggles */
   document.querySelectorAll('.duo').forEach(fig => {

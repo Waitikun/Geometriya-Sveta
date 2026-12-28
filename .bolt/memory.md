@@ -16,17 +16,19 @@
 
 - Photo-driven page; все изображения — локальные файлы проекта (внешние image-сервисы нестабильны в preview и не используются).
 - Hero gallery: 8 слайдов; подпись первого слайда синхронизирована с входными группами.
-- Service cards: несколько фото каждая; переключатель ПВХ/алюминий накладывает изображения (Перегородки: только алюминий, вариант ПВХ отсутствует).
+- Service cards: фото показываются ТОЛЬКО внутри основной области объекта (области переключения) — отдельные мини-галереи под карточками запрещены и удалены.
+- Переключатель ПВХ/алюминий есть у всех объектов, включая Входные группы; фото меняются в зависимости от варианта профиля. Перегородки: только алюминий, вариант ПВХ отсутствует.
+- «Перегородки»: стрелки влево/вправо для перелистывания трёх фотографий (карусель).
 - Footer плашка — синяя, цвет синхронизирован с логотипом; логотип в шапке и внизу.
 - Калькулятор содержит ровно 5 типов, соответствующих карточкам.
 
 ## Decisions, constraints & rationale
 
-- Minimal Vite setup over lone HTML file; build verified error-free after each change round.
+- Minimal Vite setup; build verified error-free after each change round.
 - Keep as simple static/Vite single-page site unless scope changes.
 - All images must be local project assets — external hosting caused broken photos.
-- When removing service types, purge them from cards, menu, and calculator together (ранее один блок карточек остался из-за частичного удаления).
-- Page title/meta соответствуют контенту.
+- When removing service types, purge them from cards, menu, and calculator together.
+- Changing card visuals requires purging redundant photo blocks below cards (частичное удаление ранее оставляло лишние блоки).
 
 ## Open questions & assumptions
 
