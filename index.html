@@ -494,6 +494,7 @@
                 <option value="balcony">Балкон или лоджия</option>
                 <option value="terrace">Терраса или веранда</option>
                 <option value="entrance">Входная группа</option>
+                <option value="fireproof">Противопожарные конструкции</option>
               </select>
               <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>
             </div>
@@ -619,6 +620,7 @@
           <li><a href="#calc" data-type="balcony">Балконы и лоджии</a></li>
           <li><a href="#calc" data-type="terrace">Террасы и веранды</a></li>
           <li><a href="#calc" data-type="entrance">Входные группы</a></li>
+          <li><a href="#calc" data-type="fireproof">Противопожарные конструкции</a></li>
         </ul>
       </nav>
       <nav aria-label="Разделы сайта">
@@ -669,8 +671,8 @@
   const slides = [...document.querySelectorAll('#media img')];
   const meta = [
     ['Входная группа', 'Портальное открывание'],
-    ['Остеклённая веранда', 'Большие стеклянные проёмы'],
-    ['Садовый павильон', 'Панорамное остекление'],
+    ['Порталы', 'Большие стеклянные проёмы'],
+    ['Противопожарные конструкции', 'Светопрозрачные системы с классом EI / EIW'],
     ['Стеклянная перегородка', 'Алюминиевый профиль'],
     ['Алюминиевое окно', 'Тонкий профиль и много света'],
     ['Балкон', 'Раздвижное остекление'],
@@ -713,7 +715,8 @@
     partition: { name:'Перегородка', w:[100,600,300], h:[200,320,270], rate:{ pvc:9500, alu:13500 }, open:'Раздвижная дверь', sashMax:110 },
     balcony:   { name:'Балкон', w:[150,700,320], h:[100,180,145],  rate:{ pvc:8500,  alu:6500 },  open:'Раздвижное', sashMax:90 },
     terrace:   { name:'Терраса', w:[200,800,400], h:[180,300,225], rate:{ pvc:11000, alu:14500 }, open:'Раздвижное', sashMax:180 },
-    entrance:  { name:'Входная группа', w:[150,1000,420], h:[200,400,280], rate:{ pvc:15000, alu:22000 }, open:'Гармошка или портал', sashMax:150 }
+    entrance:  { name:'Входная группа', w:[150,1000,420], h:[200,400,280], rate:{ pvc:15000, alu:22000 }, open:'Гармошка или портал', sashMax:150 },
+    fireproof: { name:'Противопожарные конструкции', w:[100,600,300], h:[200,350,270], rate:{ pvc:0, alu:0 }, open:'EI / EIW по проекту', sashMax:120, custom:true }
   };
   const $ = id => document.getElementById(id);
   const typeSel = $('c-type'), wIn = $('c-w'), hIn = $('c-h');
@@ -759,7 +762,7 @@
     svg.innerHTML = g;
   }
 
-  function update(){
+function update(){
     const t = typeSel.value, c = TYPES[t], w = +wIn.value, h = +hIn.value;
     const n = Math.max(t === 'window' ? 1 : 2, Math.ceil(w / c.sashMax));
     const area = w * h / 10000, rate = c.rate[mat];
@@ -768,8 +771,15 @@
     $('s-sash').textContent = n;
     $('s-area').textContent = area.toFixed(1).replace('.', ',') + ' м²';
     $('s-open').textContent = c.open;
-    $('s-rate').textContent = fmt(rate) + ' ₽/м²';
-    $('total').textContent = fmt(total) + ' ₽';
+    if (c.custom) {
+      $('s-rate').textContent = 'По проекту';
+      $('total').style.fontSize = 'clamp(20px, 2.4vw, 26px)';
+      $('total').textContent = 'Упс, здесь онлайн-расчёта не будет — такие системы считаем только индивидуально под ваш проект и класс огнестойкости';
+    } else {
+      $('s-rate').textContent = fmt(rate) + ' ₽/м²';
+      $('total').style.fontSize = '';
+      $('total').textContent = fmt(total) + ' ₽';
+    }
     fill(wIn); fill(hIn);
     draw(w, h, n, t);
     return { t, c, w, h, n, total };
@@ -814,9 +824,11 @@
       buttons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
     });
   });
-  $('calc-send').addEventListener('click', () => {
+   $('calc-send').addEventListener('click', () => {
     const r = update();
-    $('msg').value = `${r.c.name}, ${mat === 'alu' ? 'алюминий' : 'ПВХ'}, ${r.w}×${r.h} см, ${r.n} ств. — ориентировочно ${fmt(r.total)} ₽`;
+    $('msg').value = r.c.custom
+      ? `${r.c.name}, проём ~${r.w}×${r.h} см — нужен индивидуальный расчёт под проект`
+      : `${r.c.name}, ${mat === 'alu' ? 'алюминий' : 'ПВХ'}, ${r.w}×${r.h} см, ${r.n} ств. — ориентировочно ${fmt(r.total)} ₽`;
     setTimeout(() => $('name').focus({ preventScroll:true }), 500);
   });
   setMat('pvc');
