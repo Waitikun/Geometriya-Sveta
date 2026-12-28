@@ -316,6 +316,8 @@
             <a href="#calc" data-type="balcony">Балконы и лоджии <span>03</span></a>
             <a href="#calc" data-type="terrace">Террасы и веранды <span>04</span></a>
             <a href="#calc" data-type="entrance">Входные группы <span>05</span></a>
+            <a href="#calc" data-type="fireproof">Противопожарные конструкции <span>06</span></a>
+          </div>
           </div>
         </div>
       </div>
@@ -365,20 +367,23 @@
       </div>
       <div class="services">
         <article class="card">
-          <figure class="duo" data-mat="pvc">
-            <img class="m-pvc" src="./img/window-pvc.jpg" alt="Двустворчатое окно в белом профиле ПВХ" loading="lazy" />
-            <img class="m-alu" src="./img/window-alu.jpg" alt="Окно в тонком графитовом алюминиевом профиле" loading="lazy" />
+          <figure class="photo-carousel" data-index="0">
+            <img class="carousel-photo active" src="./img/window-pvc.jpg" alt="Двустворчатое окно в белом профиле ПВХ" loading="lazy" />
+            <img class="carousel-photo" src="./img/window-alu.jpg" alt="Окно в тонком графитовом алюминиевом профиле" loading="lazy" />
+            <button class="photo-arrow prev" type="button" aria-label="Предыдущее фото окна">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M16 10H4M9 5l-5 5 5 5"/></svg>
+            </button>
+            <button class="photo-arrow next" type="button" aria-label="Следующее фото окна">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
+            </button>
             <span class="tag">01</span>
-            <div class="mini-seg" role="group" aria-label="Профиль на фото: окна">
-              <button type="button" data-show="pvc" aria-pressed="true">ПВХ</button>
-              <button type="button" data-show="alu" aria-pressed="false">Алюминий</button>
-            </div>
           </figure>
           <div class="card-head"><h3>Окна</h3><span>от 60 × 60 см</span></div>
           <p>Мы проектируем пластиковые окна под конкретный объект: подбираем камерность профиля под сторону света, стеклопакет — под шум за окном, цвет ламинации - под интерьер.</p>
           <ul><li>Поворотно-откидные</li><li>Тёплые</li><li>Узкие рамы</li></ul>
           <a href="#calc" class="link" data-type="window">Посчитать окно →</a>
         </article>
+
         <article class="card">
           <figure class="photo-carousel" data-index="0">
             <img class="carousel-photo active" src="./img/partition-alu.jpg" alt="Стеклянная перегородка в чёрном алюминиевом профиле в стиле лофт" loading="lazy" />
@@ -397,53 +402,79 @@
           <ul><li>Раздвижные</li><li>Распашные</li><li>Лофт</li></ul>
           <a href="#calc" class="link" data-type="partition">Посчитать перегородку →</a>
         </article>
+
         <article class="card">
-          <figure class="duo" data-mat="pvc">
-            <img class="m-pvc" src="./img/balcony-pvc.jpg" alt="Тёплая лоджия с белыми окнами ПВХ" loading="lazy" />
-            <img class="m-alu" src="./img/balcony-alu.jpg" alt="Лоджия с холодным раздвижным алюминиевым остеклением" loading="lazy" />
+          <figure class="photo-carousel" data-index="0">
+            <img class="carousel-photo active" src="./img/balcony-pvc.jpg" alt="Тёплая лоджия с белыми окнами ПВХ" loading="lazy" />
+            <img class="carousel-photo" src="./img/balcony-alu.jpg" alt="Лоджия с холодным раздвижным алюминиевым остеклением" loading="lazy" />
+            <button class="photo-arrow prev" type="button" aria-label="Предыдущее фото балкона">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M16 10H4M9 5l-5 5 5 5"/></svg>
+            </button>
+            <button class="photo-arrow next" type="button" aria-label="Следующее фото балкона">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
+            </button>
             <span class="tag">03</span>
-            <div class="mini-seg" role="group" aria-label="Профиль на фото: балконы">
-              <button type="button" data-show="pvc" aria-pressed="true">ПВХ</button>
-              <button type="button" data-show="alu" aria-pressed="false">Алюминий</button>
-            </div>
           </figure>
           <div class="card-head"><h3>Балконы и лоджии</h3><span>тёплые и холодные</span></div>
           <p>Лёгкий алюминий закроет от ветра и снега. Если лоджия станет комнатой, ставим тёплый ПВХ.</p>
           <ul><li>Холодное</li><li>Тёплое</li><li>С выносом</li></ul>
           <a href="#calc" class="link" data-type="balcony">Посчитать балкон →</a>
         </article>
+
         <article class="card">
-          <figure class="duo" data-mat="alu">
-            <img class="m-pvc" src="./img/terrace-pvc.jpg" alt="Веранда загородного дома с окнами ПВХ" loading="lazy" />
-            <img class="m-alu" src="./img/terrace-alu.jpg" alt="Веранда с раздвижными панелями в алюминии" loading="lazy" />
+          <figure class="photo-carousel" data-index="0">
+            <img class="carousel-photo active" src="./img/terrace-alu.jpg" alt="Веранда с раздвижными панелями в алюминии" loading="lazy" />
+            <img class="carousel-photo" src="./img/terrace-pvc.jpg" alt="Веранда загородного дома с окнами ПВХ" loading="lazy" />
+            <button class="photo-arrow prev" type="button" aria-label="Предыдущее фото террасы">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M16 10H4M9 5l-5 5 5 5"/></svg>
+            </button>
+            <button class="photo-arrow next" type="button" aria-label="Следующее фото террасы">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
+            </button>
             <span class="tag">04</span>
-            <div class="mini-seg" role="group" aria-label="Профиль на фото: террасы">
-              <button type="button" data-show="pvc" aria-pressed="false">ПВХ</button>
-              <button type="button" data-show="alu" aria-pressed="true">Алюминий</button>
-            </div>
           </figure>
           <div class="card-head"><h3>Террасы и веранды</h3><span>для загородного дома</span></div>
           <p>Широкие створки уходят в сторону, и терраса становится частью сада. Летом открыто, осенью тепло и сухо.</p>
           <ul><li>Раздвижные</li><li>Портальные</li><li>Безрамные</li></ul>
           <a href="#calc" class="link" data-type="terrace">Посчитать террасу →</a>
         </article>
+
         <article class="card">
-          <figure class="duo" data-mat="pvc">
-            <img class="m-pvc" src="./img/terrace-pvc.jpg" alt="Входная группа в светлом профиле ПВХ" loading="lazy" />
-            <img class="m-alu" src="./img/slide-1.jpg" alt="Входная группа в алюминиевом профиле с портальным открыванием" loading="lazy" />
+          <figure class="photo-carousel" data-index="0">
+            <img class="carousel-photo active" src="./img/slide-1.jpg" alt="Входная группа в алюминиевом профиле с портальным открыванием" loading="lazy" />
+            <img class="carousel-photo" src="./img/terrace-pvc.jpg" alt="Входная группа в светлом профиле ПВХ" loading="lazy" />
+            <button class="photo-arrow prev" type="button" aria-label="Предыдущее фото входной группы">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M16 10H4M9 5l-5 5 5 5"/></svg>
+            </button>
+            <button class="photo-arrow next" type="button" aria-label="Следующее фото входной группы">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
+            </button>
             <span class="tag">05</span>
-            <div class="mini-seg" role="group" aria-label="Профиль на фото: входные группы">
-              <button type="button" data-show="pvc" aria-pressed="true">ПВХ</button>
-              <button type="button" data-show="alu" aria-pressed="false">Алюминий</button>
-            </div>
           </figure>
           <div class="card-head"><h3>Входные группы</h3><span>для бизнеса и дома</span></div>
           <p>Проектируем входные группы с понятной логикой движения: стекло, алюминиевый профиль и открывание гармошка или портал.</p>
           <ul><li>Гармошка</li><li>Портал</li><li>Маятниковые двери</li></ul>
           <a href="#calc" class="link" data-type="entrance">Посчитать входную группу →</a>
         </article>
+
+        <article class="card">
+          <figure class="photo-carousel" data-index="0">
+            <img class="carousel-photo active" src="./img/fire-1.jpg" alt="Противопожарная стеклянная перегородка" loading="lazy" />
+            <img class="carousel-photo" src="./img/fire-2.jpg" alt="Противопожарные стеклянные двери с классом EI" loading="lazy" />
+            <button class="photo-arrow prev" type="button" aria-label="Предыдущее фото противопожарных конструкций">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M16 10H4M9 5l-5 5 5 5"/></svg>
+            </button>
+            <button class="photo-arrow next" type="button" aria-label="Следующее фото противопожарных конструкций">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
+            </button>
+            <span class="tag">06</span>
+          </figure>
+          <div class="card-head"><h3>Противопожарные конструкции</h3><span>классы EI, EIW</span></div>
+          <p>Противопожарные светопрозрачные системы от «Геометрии света». Перегородки, двери, окна с классами EI, EIW. Подбор под проект, документы для согласований.</p>
+          <ul><li>Перегородки</li><li>Двери</li><li>Окна EI / EIW</li></ul>
+          <a href="#calc" class="link" data-type="fireproof">Рассчитать проект →</a>
+        </article>
       </div>
-    </div>
   </section>
 
   <section id="calc">
