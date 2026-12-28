@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Геометрия Света — окна, стеклянные перегородки и остекление в Челябинске</title>
-<meta name="description" content="Окна, стеклянные перегородки, балконы и террасы в ПВХ и алюминии. Челябинск: онлайн-расчёт стоимости и бесплатный замер." />
+<title>Геометрия Света — стеклянные конструкции и остекление в Челябинске</title>
+<meta name="description" content="Окна, перегородки, террасы, витражи, входные группы и стеклянные противопожарные двери в Челябинске. Проектирование, изготовление и монтаж." />
 <meta name="theme-color" content="#F2F4F3" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -16,6 +16,7 @@
     --ink:#18211F;
     --muted:#5A6764;
     --accent:#2F5D57;
+    --brand:#243E75;
     --line:rgb(24 33 31 / .14);
     --max:1240px;
   }
@@ -43,7 +44,7 @@
   header{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
   .nav{display:flex;align-items:center;justify-content:space-between;gap:24px;height:76px}
   .logo{display:flex;align-items:center;gap:12px;font-weight:500;font-size:18px;letter-spacing:-.02em}
-  .logo svg{width:36px;height:36px;color:var(--accent);flex:none}
+  .logo img{width:36px;height:36px;object-fit:contain;flex:none}
   .links{display:none;gap:36px;font-size:14px}
   .links a{color:var(--muted);transition:color .2s}
   .links a:hover{color:var(--ink)}
@@ -104,6 +105,9 @@
   .card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
   .duo[data-mat="pvc"] .m-pvc,.duo[data-mat="alu"] .m-alu{opacity:1}
   .card:hover img{transform:scale(1.04)}
+  .card .single-photo img{opacity:1}
+  .card-gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+  .card-gallery img{position:static;width:100%;height:120px;object-fit:cover;opacity:1;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
   .card .tag{position:absolute;left:12px;top:12px;background:var(--bg);font-size:12px;padding:6px 10px;font-weight:500;z-index:1}
   .card .tag.hot{background:var(--accent);color:var(--bg)}
   .mini-seg{position:absolute;left:12px;right:12px;bottom:12px;display:grid;grid-template-columns:1fr 1fr;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(6px);padding:3px;z-index:1}
@@ -191,7 +195,7 @@
 
   /* Footer */
   footer{background:var(--surface);padding-bottom:28px}
-  .foot-cta{background:var(--accent);color:var(--bg)}
+  .foot-cta{background:var(--brand);color:var(--bg)}
   .foot-cta .wrap{display:grid;gap:32px;padding-top:56px;padding-bottom:56px}
   .foot-cta h2{font-size:clamp(28px,3.4vw,42px)}
   .foot-cta p{color:color-mix(in srgb,var(--bg) 78%,transparent);font-size:15px;line-height:1.6;max-width:44ch;margin-top:14px}
@@ -262,11 +266,7 @@
 <header data-open="false">
   <div class="wrap nav">
     <a href="#top" class="logo" aria-label="Геометрия Света — на главную">
-      <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
-        <rect x="3" y="5" width="30" height="27"/>
-        <path d="M13 5v27M23 5v27M3 18.5h30"/>
-        <path d="M33 5L13 32" stroke-dasharray="2 2"/>
-      </svg>
+      <img src="./img/photo_2026-12-28_09-17-23.jpg" alt="" />
       <span>Геометрия Света</span>
     </a>
     <nav class="links" aria-label="Основная навигация">
@@ -296,8 +296,8 @@
   <div class="wrap hero">
     <div class="hero-copy">
       <p class="eyebrow rise d1">Остекление · Челябинск</p>
-      <h1 class="rise d1">Дом, в котором <em>светло</em> с утра до вечера</h1>
-      <p class="lead rise d2">Проектируем и ставим панорамное остекление: окна, стеклянные перегородки, балконы и террасы. Точно по размерам и без лишних рам в кадре.</p>
+      <h1 class="rise d1">Дом, в котором <em>светло</em></h1>
+      <p class="lead rise d2">«Геометрия света». Мы превращаем проёмы в часть интерьера: проектируем, изготавливаем, монтируем. Окна, перегородки, террасы, витражи, портальные системы, противопожарные конструкции</p>
       <div class="actions rise d3">
         <a href="#calc" class="btn">Узнать стоимость</a>
         <div class="dd" data-open="false">
@@ -310,6 +310,9 @@
             <a href="#calc" data-type="partition">Перегородки <span>02</span></a>
             <a href="#calc" data-type="balcony">Балконы и лоджии <span>03</span></a>
             <a href="#calc" data-type="terrace">Террасы и веранды <span>04</span></a>
+            <a href="#calc" data-type="stained">Витражи <span>05</span></a>
+            <a href="#calc" data-type="entrance">Входные группы <span>06</span></a>
+            <a href="#calc" data-type="firedoor">Противопожарные двери <span>07</span></a>
           </div>
         </div>
       </div>
@@ -317,9 +320,10 @@
 
     <div class="stage rise d4">
       <div class="media" id="media">
-        <img src="./img/slide-1.jpg" alt="Одноэтажный дом с раздвижными стеклянными дверями во всю стену" class="active" />
-        <img src="./img/slide-2.jpg" alt="Стеклянная веранда, пристроенная к светлому дому среди берёз" />
-        <img src="./img/slide-3.jpg" alt="Садовый павильон с безрамным остеклением на газоне" />
+        <img src="https://images.pexels.com/photos/5483051/pexels-photo-5483051.jpeg?auto=compress&cs=tinysrgb&h=650&w=940" alt="Стеклянные перегородки современного офиса" class="active" />
+        <img src="https://images.pexels.com/photos/23231060/pexels-photo-23231060.jpeg?auto=compress&cs=tinysrgb&h=650&w=940" alt="Стеклянный витраж на фасаде современного здания" />
+        <img src="https://images.pexels.com/photos/33454923/pexels-photo-33454923.jpeg?auto=compress&cs=tinysrgb&h=650&w=940" alt="Стеклянные входные двери современного здания" />
+        <img src="https://images.pexels.com/photos/36320556/pexels-photo-36320556.jpeg?auto=compress&cs=tinysrgb&h=650&w=940" alt="Стеклянная дверь аварийного выхода" />
         <button class="expand" id="expand" aria-label="Открыть фото на весь экран">
           <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 5V1h4M11 1h4v4M15 11v4h-4M5 15H1v-4"/></svg>
         </button>
@@ -334,13 +338,13 @@
           </button>
         </div>
         <div class="slide-meta" aria-live="polite">
-          <b id="slide-title">Раздвижной портал</b>
-          <span id="slide-sub">Алюминий, створки до 3 метров</span>
+          <b id="slide-title">Стеклянные перегородки</b>
+          <span id="slide-sub">Алюминиевый профиль, много света</span>
         </div>
         <div class="progress">
           <span id="cur">01</span>
-          <div class="bar"><span id="bar" style="width:33.33%"></span></div>
-          <span>03</span>
+          <div class="bar"><span id="bar" style="width:25%"></span></div>
+          <span>04</span>
         </div>
       </div>
     </div>
@@ -350,68 +354,91 @@
     <div class="wrap">
       <div class="sec-head">
         <h2>Что остекляем</h2>
-        <p>Каждое направление делаем в двух профилях. Переключите ПВХ и алюминий на фото, чтобы сравнить, и посчитайте свой вариант.</p>
+        <p>Для каждого объекта подбираем профиль, стекло и открывание. Посмотрите примеры решений и посчитайте свой вариант.</p>
       </div>
       <div class="services">
         <article class="card">
           <figure class="duo" data-mat="pvc">
-            <img class="m-pvc" src="./img/window-pvc.jpg" alt="Двустворчатое окно в белом профиле ПВХ, правая створка откинута" loading="lazy" />
-            <img class="m-alu" src="./img/window-alu.jpg" alt="То же окно в тонком графитовом алюминиевом профиле" loading="lazy" />
+            <img class="m-pvc" src="./img/window-pvc.jpg" alt="Двустворчатое окно в белом профиле ПВХ" loading="lazy" />
+            <img class="m-alu" src="./img/window-alu.jpg" alt="Окно в тонком графитовом алюминиевом профиле" loading="lazy" />
             <span class="tag">01</span>
             <div class="mini-seg" role="group" aria-label="Профиль на фото: окна">
               <button type="button" data-show="pvc" aria-pressed="true">ПВХ</button>
               <button type="button" data-show="alu" aria-pressed="false">Алюминий</button>
             </div>
           </figure>
+          <div class="card-gallery" aria-label="Примеры окон"><img src="https://images.pexels.com/photos/2935510/pexels-photo-2935510.jpeg?auto=compress&cs=tinysrgb&h=650&w=940" alt="Большие окна в современном интерьере" loading="lazy" /><img src="https://images.pexels.com/photos/28145542/pexels-photo-28145542.jpeg?auto=compress&cs=tinysrgb&h=650&w=940" alt="Стеклянная стена в современном здании" loading="lazy" /></div>
           <div class="card-head"><h3>Окна</h3><span>от 60 × 60 см</span></div>
-          <p>Ручку, ширину створки и тип открывания подбираем под комнату, чтобы окно было легко проветривать и удобно мыть с обеих сторон.</p>
+          <p>Мы проектируем пластиковые окна под конкретный объект: подбираем камерность профиля под сторону света, стеклопакет — под шум за окном, цвет ламинации - под интерьер.</p>
           <ul><li>Поворотно-откидные</li><li>Тёплые</li><li>Узкие рамы</li></ul>
           <a href="#calc" class="link" data-type="window">Посчитать окно →</a>
         </article>
         <article class="card">
           <figure class="duo" data-mat="alu">
-            <img class="m-pvc" src="./img/partition-pvc.jpg" alt="Стеклянная перегородка с раздвижной дверью в белом профиле ПВХ, за ней рабочий кабинет" loading="lazy" />
-            <img class="m-alu" src="./img/partition-alu.jpg" alt="Та же перегородка в чёрном алюминиевом профиле в стиле лофт" loading="lazy" />
+            <img class="m-alu" src="./img/partition-alu.jpg" alt="Стеклянная перегородка в чёрном алюминиевом профиле в стиле лофт" loading="lazy" />
             <span class="tag hot">02 · Главное направление</span>
-            <div class="mini-seg" role="group" aria-label="Профиль на фото: перегородки">
-              <button type="button" data-show="pvc" aria-pressed="false">ПВХ</button>
-              <button type="button" data-show="alu" aria-pressed="true">Алюминий</button>
-            </div>
           </figure>
-          <div class="card-head"><h3>Перегородки</h3><span>в доме и офисе</span></div>
+          <div class="card-gallery" aria-label="Примеры перегородок"><img src="https://images.pexels.com/photos/5483051/pexels-photo-5483051.jpeg?auto=compress&cs=tinysrgb&h=650&w=940" alt="Просторный офис со стеклянными перегородками" loading="lazy" /><img src="https://images.pexels.com/photos/40182762/pexels-photo-40182762.jpeg?auto=compress&cs=tinysrgb&h=650&w=940" alt="Современная комната со стеклянной дверью" loading="lazy" /></div>
+          <div class="card-head"><h3>Перегородки</h3><span>только алюминий</span></div>
           <p>Отделяем кабинет, спальню или гардероб стеклом, не теряя света: комната делится на зоны, а дневной свет проходит насквозь.</p>
           <ul><li>Раздвижные</li><li>Распашные</li><li>Лофт</li></ul>
           <a href="#calc" class="link" data-type="partition">Посчитать перегородку →</a>
         </article>
         <article class="card">
           <figure class="duo" data-mat="pvc">
-            <img class="m-pvc" src="./img/balcony-pvc.jpg" alt="Тёплая лоджия с белыми окнами ПВХ, креслом и оливой в кадке" loading="lazy" />
-            <img class="m-alu" src="./img/balcony-alu.jpg" alt="Та же лоджия с холодным раздвижным алюминиевым остеклением" loading="lazy" />
+            <img class="m-pvc" src="./img/balcony-pvc.jpg" alt="Тёплая лоджия с белыми окнами ПВХ" loading="lazy" />
+            <img class="m-alu" src="./img/balcony-alu.jpg" alt="Лоджия с холодным раздвижным алюминиевым остеклением" loading="lazy" />
             <span class="tag">03</span>
             <div class="mini-seg" role="group" aria-label="Профиль на фото: балконы">
               <button type="button" data-show="pvc" aria-pressed="true">ПВХ</button>
               <button type="button" data-show="alu" aria-pressed="false">Алюминий</button>
             </div>
           </figure>
+          <div class="card-gallery" aria-label="Примеры балконов"><img src="https://images.pexels.com/photos/14528984/pexels-photo-14528984.jpeg?auto=compress&cs=tinysrgb&h=650&w=940" alt="Современные стеклянные балконы" loading="lazy" /><img src="https://images.pexels.com/photos/33050276/pexels-photo-33050276.jpeg?auto=compress&cs=tinysrgb&h=650&w=940" alt="Современный дом с большими окнами" loading="lazy" /></div>
           <div class="card-head"><h3>Балконы и лоджии</h3><span>тёплые и холодные</span></div>
-          <p>Лёгкий алюминий закроет от ветра и снега. Если лоджия станет комнатой, ставим тёплый ПВХ и утепляем парапет.</p>
+          <p>Лёгкий алюминий закроет от ветра и снега. Если лоджия станет комнатой, ставим тёплый ПВХ.</p>
           <ul><li>Холодное</li><li>Тёплое</li><li>С выносом</li></ul>
           <a href="#calc" class="link" data-type="balcony">Посчитать балкон →</a>
         </article>
         <article class="card">
           <figure class="duo" data-mat="alu">
-            <img class="m-pvc" src="./img/terrace-pvc.jpg" alt="Веранда загородного дома, остеклённая белыми окнами ПВХ" loading="lazy" />
-            <img class="m-alu" src="./img/terrace-alu.jpg" alt="Та же веранда с раздвижными панелями в чёрном алюминии" loading="lazy" />
+            <img class="m-pvc" src="./img/terrace-pvc.jpg" alt="Веранда загородного дома с окнами ПВХ" loading="lazy" />
+            <img class="m-alu" src="./img/terrace-alu.jpg" alt="Веранда с раздвижными панелями в алюминии" loading="lazy" />
             <span class="tag">04</span>
             <div class="mini-seg" role="group" aria-label="Профиль на фото: террасы">
               <button type="button" data-show="pvc" aria-pressed="false">ПВХ</button>
               <button type="button" data-show="alu" aria-pressed="true">Алюминий</button>
             </div>
           </figure>
+          <div class="card-gallery" aria-label="Примеры террас"><img src="https://images.pexels.com/photos/17516561/pexels-photo-17516561.jpeg?auto=compress&cs=tinysrgb&h=650&w=940" alt="Современный дом с террасой" loading="lazy" /><img src="https://images.pexels.com/photos/7534209/pexels-photo-7534209.jpeg?auto=compress&cs=tinysrgb&h=650&w=940" alt="Светлая зона отдыха с большими окнами" loading="lazy" /></div>
           <div class="card-head"><h3>Террасы и веранды</h3><span>для загородного дома</span></div>
           <p>Широкие створки уходят в сторону, и терраса становится частью сада. Летом открыто, осенью тепло и сухо.</p>
           <ul><li>Раздвижные</li><li>Портальные</li><li>Безрамные</li></ul>
           <a href="#calc" class="link" data-type="terrace">Посчитать террасу →</a>
+        </article>
+        <article class="card">
+          <figure class="single-photo"><img src="https://images.pexels.com/photos/23231060/pexels-photo-23231060.jpeg?auto=compress&cs=tinysrgb&h=650&w=940" alt="Стеклянный витраж на фасаде современного здания" loading="lazy" /><span class="tag">05</span></figure>
+          <div class="card-gallery" aria-label="Примеры витражей"><img src="https://images.pexels.com/photos/41776184/pexels-photo-41776184.jpeg?auto=compress&cs=tinysrgb&h=650&w=940" alt="Декоративный витраж в архитектурном окне" loading="lazy" /><img src="https://images.pexels.com/photos/402897/pexels-photo-402897.jpeg?auto=compress&cs=tinysrgb&h=650&w=940" alt="Архитектурное окно с декоративным стеклом" loading="lazy" /></div>
+          <div class="card-head"><h3>Витражи</h3><span>для фасада и интерьера</span></div>
+          <p>Собираем светопрозрачные фасады и интерьерные витражи под архитектуру объекта, сохраняя ритм и пропорции пространства.</p>
+          <ul><li>Фасадные</li><li>Интерьерные</li><li>Большие пролёты</li></ul>
+          <a href="#calc" class="link" data-type="stained">Посчитать витраж →</a>
+        </article>
+        <article class="card">
+          <figure class="single-photo"><img src="https://images.pexels.com/photos/33454923/pexels-photo-33454923.jpeg?auto=compress&cs=tinysrgb&h=650&w=940" alt="Стеклянные входные двери современного здания" loading="lazy" /><span class="tag">06</span></figure>
+          <div class="card-gallery" aria-label="Примеры входных групп"><img src="https://images.pexels.com/photos/3964582/pexels-photo-3964582.jpeg?auto=compress&cs=tinysrgb&h=650&w=940" alt="Стеклянный вход в современное здание" loading="lazy" /><img src="https://images.pexels.com/photos/10586223/pexels-photo-10586223.jpeg?auto=compress&cs=tinysrgb&h=650&w=940" alt="Современная входная группа с витражным фасадом" loading="lazy" /></div>
+          <div class="card-head"><h3>Входные группы</h3><span>для бизнеса и дома</span></div>
+          <p>Проектируем входные группы с понятной логикой движения: стекло, алюминиевый профиль и открывание гармошка или портал.</p>
+          <ul><li>Гармошка</li><li>Портал</li><li>Маятниковые двери</li></ul>
+          <a href="#calc" class="link" data-type="entrance">Посчитать входную группу →</a>
+        </article>
+        <article class="card">
+          <figure class="single-photo"><img src="https://images.pexels.com/photos/36320556/pexels-photo-36320556.jpeg?auto=compress&cs=tinysrgb&h=650&w=940" alt="Стеклянная дверь аварийного выхода" loading="lazy" /><span class="tag">07</span></figure>
+          <div class="card-gallery" aria-label="Примеры стеклянных противопожарных дверей"><img src="https://images.pexels.com/photos/11781911/pexels-photo-11781911.jpeg?auto=compress&cs=tinysrgb&h=650&w=940" alt="Стеклянные двери в общественном здании" loading="lazy" /><img src="https://images.pexels.com/photos/28281244/pexels-photo-28281244.jpeg?auto=compress&cs=tinysrgb&h=650&w=940" alt="Двери аварийного выхода в современном интерьере" loading="lazy" /></div>
+          <div class="card-head"><h3>Противопожарные двери</h3><span>стеклянные конструкции</span></div>
+          <p>Стеклянные противопожарные двери помогают разделять помещения безопасно, сохраняя обзор и естественный свет.</p>
+          <ul><li>Огнестойкое стекло</li><li>Распашные</li><li>С доводчиком</li></ul>
+          <a href="#calc" class="link" data-type="firedoor">Посчитать дверь →</a>
         </article>
       </div>
     </div>
@@ -433,6 +460,9 @@
                 <option value="partition">Перегородка</option>
                 <option value="balcony">Балкон или лоджия</option>
                 <option value="terrace">Терраса или веранда</option>
+                <option value="stained">Витраж</option>
+                <option value="entrance">Входная группа</option>
+                <option value="firedoor">Противопожарная дверь</option>
               </select>
               <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>
             </div>
@@ -481,12 +511,13 @@
     <div class="wrap about">
       <div class="about-text">
         <p class="eyebrow">О компании</p>
-        <h2>Считаем свет так же точно, как миллиметры</h2>
-        <p><strong>«Геометрия Света»</strong> — инженеры и монтажники из Челябинска. Мы сами проектируем, заказываем профиль и ставим конструкции, поэтому отвечаем за результат целиком.</p>
-        <p>Подбираем стеклопакет под сторону света, проверяем узлы на ветер и снег и показываем чертёж до того, как вы что-то оплатите.</p>
+        <h2>Проектируем под объект, а не под «стандартный каталог»</h2>
+        <p>Для каждого проекта — своя схема: толщина стекла, профиль, крепления, триплекс.</p>
+        <p>Считаем нагрузки и фиксируем результат. Анализируем ветровые и статические воздействия, проверяем прогибы. На выходе — расчётная документация, с которой спокойно проходит экспертиза и приёмка.</p>
+        <p>Сочетаем эстетику и инженерную точность. Сложные формы, остекление «от пола», большие пролёты — для нас это задача с конкретными цифрами, а не только с картинкой.</p>
       </div>
       <ol class="steps">
-        <li><b>01</b><div><h3>Разговор и замер</h3><p>Обсуждаем задачу по телефону, затем инженер приезжает и снимает размеры.</p></div></li>
+        <li><b>01</b><div><h3>Консультация</h3><p>Обсуждаем задачу по телефону, затем инженер приезжает и делает замер.</p></div></li>
         <li><b>02</b><div><h3>Чертёж и смета</h3><p>Показываем схему, профиль и итоговую цену, которая не меняется после договора.</p></div></li>
         <li><b>03</b><div><h3>Изготовление</h3><p>Конструкции делают под ваши размеры, сроки фиксируем заранее.</p></div></li>
         <li><b>04</b><div><h3>Монтаж</h3><p>Устанавливаем аккуратно, убираем за собой и остаёмся на связи после сдачи.</p></div></li>
@@ -544,14 +575,10 @@
     <div class="foot">
       <div class="foot-brand">
         <a href="#top" class="logo" aria-label="Геометрия Света — наверх">
-          <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
-            <rect x="3" y="5" width="30" height="27"/>
-            <path d="M13 5v27M23 5v27M3 18.5h30"/>
-            <path d="M33 5L13 32" stroke-dasharray="2 2"/>
-          </svg>
+          <img src="./img/photo_2026-12-28_09-17-23.jpg" alt="" />
           <span>Геометрия Света</span>
         </a>
-        <p>Окна, стеклянные перегородки и остекление в ПВХ и алюминии. Проектируем, производим и монтируем сами.</p>
+        <p>Мы превращаем проёмы в часть интерьера: проектируем, изготавливаем и монтируем стеклянные конструкции.</p>
       </div>
       <nav aria-label="Направления">
         <h3>Направления</h3>
@@ -560,6 +587,9 @@
           <li><a href="#calc" data-type="partition">Перегородки</a></li>
           <li><a href="#calc" data-type="balcony">Балконы и лоджии</a></li>
           <li><a href="#calc" data-type="terrace">Террасы и веранды</a></li>
+          <li><a href="#calc" data-type="stained">Витражи</a></li>
+          <li><a href="#calc" data-type="entrance">Входные группы</a></li>
+          <li><a href="#calc" data-type="firedoor">Противопожарные двери</a></li>
         </ul>
       </nav>
       <nav aria-label="Разделы сайта">
@@ -577,7 +607,8 @@
           <div><dt>Мобильный</dt><dd><a href="tel:+79000260490">+7 (900) 026-04-90</a></dd></div>
           <div><dt>Городской</dt><dd><a href="tel:+73512220074">+7 (351) 222-00-74</a></dd></div>
           <div><dt>Офис и шоурум</dt><dd><a class="addr" href="https://yandex.ru/maps/?text=Челябинск, Свердловский проспект, 28" target="_blank" rel="noopener">Челябинск, Свердловский проспект, 28</a></dd></div>
-          <div><dt>Часы работы</dt><dd>Пн–Сб, 9:00–19:00</dd></div>
+          <div><dt>Почта</dt><dd><a href="mailto:dinas174@mail.ru">dinas174@mail.ru</a></dd></div>
+          <div><dt>Часы работы</dt><dd>Пн–Вс, 09:00–21:00</dd></div>
         </dl>
       </div>
     </div>
@@ -608,9 +639,10 @@
   /* Slider */
   const slides = [...document.querySelectorAll('#media img')];
   const meta = [
-    ['Раздвижной портал', 'Алюминий, створки до 3 метров'],
-    ['Остеклённая веранда', 'Тёплый профиль, круглый год'],
-    ['Садовый павильон', 'Безрамное остекление']
+    ['Стеклянные перегородки', 'Алюминиевый профиль, много света'],
+    ['Витражи', 'Фасадное и интерьерное остекление'],
+    ['Входные группы', 'Гармошка и портал'],
+    ['Противопожарные двери', 'Стеклянные конструкции для безопасности']
   ];
   const cur = document.getElementById('cur'), bar = document.getElementById('bar');
   const sTitle = document.getElementById('slide-title'), sSub = document.getElementById('slide-sub');
@@ -647,7 +679,10 @@
     window:    { name:'Окно', w:[60,300,140], h:[60,240,150],  rate:{ pvc:7500,  alu:10500 }, open:'Поворотно-откидное', sashMax:80 },
     partition: { name:'Перегородка', w:[100,600,300], h:[200,320,270], rate:{ pvc:9500, alu:13500 }, open:'Раздвижная дверь', sashMax:110 },
     balcony:   { name:'Балкон', w:[150,700,320], h:[100,180,145],  rate:{ pvc:8500,  alu:6500 },  open:'Раздвижное', sashMax:90 },
-    terrace:   { name:'Терраса', w:[200,800,400], h:[180,300,225], rate:{ pvc:11000, alu:14500 }, open:'Раздвижное', sashMax:180 }
+    terrace:   { name:'Терраса', w:[200,800,400], h:[180,300,225], rate:{ pvc:11000, alu:14500 }, open:'Раздвижное', sashMax:180 },
+    stained:   { name:'Витраж', w:[100,800,360], h:[180,500,280], rate:{ pvc:12500, alu:18000 }, open:'Глухое', sashMax:220 },
+    entrance:  { name:'Входная группа', w:[150,1000,420], h:[200,400,280], rate:{ pvc:15000, alu:22000 }, open:'Гармошка или портал', sashMax:150 },
+    firedoor:  { name:'Противопожарная дверь', w:[80,240,120], h:[190,280,220], rate:{ pvc:18000, alu:26000 }, open:'Распашное', sashMax:120 }
   };
   const $ = id => document.getElementById(id);
   const typeSel = $('c-type'), wIn = $('c-w'), hIn = $('c-h');
